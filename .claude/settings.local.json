@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(python3 -c ' *)",
+      "Bash(rm -rf /private/tmp/claude-501/-Users-ali-yelken-ai/5ddbaafe-d39e-48df-b3f3-e74a5cbef1e3/tasks/*.output 2>/dev/null; npm run build 2>&1 | grep -E \"error TS|Type error|✓ Compiled|Failed\" | head -20)",
+      "Bash(npx tsc *)"
+    ]
+  }
+}
