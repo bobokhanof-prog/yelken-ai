@@ -5,67 +5,48 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const { messages } = body
 
-    const token = process.env.HF_TOKEN
-    if (!token) {
-      return NextResponse.json({ error: 'HF_TOKEN topilmadi' }, { status: 500 })
+    const apiKey = process.env.OPENAI_API_KEY
+    if (!apiKey) {
+      return NextResponse.json({ error: 'OPENAI_API_KEY topilmadi' }, { status: 500 })
     }
 
-    const hasImage = messages.some((m: { role: string; content: unknown }) =>
-      Array.isArray(m.content) && m.content.some((c: { type: string }) => c.type === 'image')
-    )
-
-    const hfMessages = messages.map((m: { role: string; content: unknown }) => {
+    const openaiMessages = messages.map((m: { role: string; content: unknown }) => {
       if (Array.isArray(m.content)) {
         const parts = m.content.map((c: { type: string; text?: string; source?: { data: string; media_type: string } }) => {
           if (c.type === 'text') return { type: 'text', text: c.text }
           if (c.type === 'image') return {
             type: 'image_url',
-            image_url: { url: `data:${c.source?.media_type || 'image/jpeg'};base64,${c.source?.data || ''}` }
+            image_url: {
+              url: `data:${c.source?.media_type || 'image/jpeg'};base64,${c.source?.data || ''}`,
+              detail: 'high'
+            }
           }
           return { type: 'text', text: '' }
         })
-        return { role: m.role === 'assistant' ? 'assistant' : 'user', content: parts }
+        return { role: m.role, content: parts }
       }
-      return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content }
+      return { role: m.role, content: m.content }
     })
 
-    const model = 'meta-llama/llama-3.3-70b-instruct'
-
-    // novita does not support vision — strip images, keep only text parts
-    const textOnlyMessages = hfMessages.map((m: { role: string; content: unknown }) => {
-      if (Array.isArray(m.content)) {
-        const textParts = (m.content as { type: string; text?: string }[])
-          .filter(c => c.type === 'text')
-          .map(c => c.text || '')
-          .join(' ')
-        return { role: m.role, content: textParts }
-      }
-      return m
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        messages: openaiMessages,
+        max_tokens: 4000,
+        temperature: 0.7,
+      }),
     })
-
-    const response = await fetch(
-      'https://router.huggingface.co/novita/v3/openai/chat/completions',
-      {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model,
-          messages: textOnlyMessages,
-          max_tokens: 4000,
-          temperature: 0.7,
-        }),
-      }
-    )
 
     const data = await response.json()
-    console.log('HF response status:', response.status)
-    console.log('HF response:', JSON.stringify(data).substring(0, 300))
+    console.log('OpenAI response status:', response.status)
 
     if (data.error) {
-      return NextResponse.json({ error: data.error.message || String(data.error) }, { status: 500 })
+      return NextResponse.json({ error: data.error.message }, { status: 500 })
     }
 
     const text = data.choices?.[0]?.message?.content || ''
