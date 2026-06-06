@@ -70,13 +70,50 @@ export default function MatnYozishPage() {
   const [activeTab, setActiveTab] = useState<'uz' | 'ru'>('uz')
   const fileRef = useRef<HTMLInputElement>(null)
 
+  // PNG, WEBP, GIF → JPEG ga normalize qilish (OpenAI uchun)
+  function normalizeToJpeg(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onerror = reject
+      reader.onload = () => {
+        const img = new window.Image()
+        img.onerror = reject
+        img.onload = () => {
+          const canvas = document.createElement('canvas')
+          // Max 1024px — OpenAI uchun optimal o'lcham
+          const MAX = 1024
+          let { width, height } = img
+          if (width > MAX || height > MAX) {
+            if (width > height) { height = Math.round(height * MAX / width); width = MAX }
+            else { width = Math.round(width * MAX / height); height = MAX }
+          }
+          canvas.width = width
+          canvas.height = height
+          const ctx = canvas.getContext('2d')!
+          // Transparent background → oq (JPEG da transparency yo'q)
+          ctx.fillStyle = '#ffffff'
+          ctx.fillRect(0, 0, width, height)
+          ctx.drawImage(img, 0, 0, width, height)
+          resolve(canvas.toDataURL('image/jpeg', 0.92))
+        }
+        img.src = reader.result as string
+      }
+      reader.readAsDataURL(file)
+    })
+  }
+
   function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     if (!file) return
     setImage(file)
-    const reader = new FileReader()
-    reader.onload = () => setImagePreview(reader.result as string)
-    reader.readAsDataURL(file)
+    normalizeToJpeg(file)
+      .then(dataUrl => setImagePreview(dataUrl))
+      .catch(() => {
+        // Fallback: original file ni o'qish
+        const reader = new FileReader()
+        reader.onload = () => setImagePreview(reader.result as string)
+        reader.readAsDataURL(file)
+      })
   }
 
   function handleDrop(e: React.DragEvent) {
@@ -84,9 +121,13 @@ export default function MatnYozishPage() {
     const file = e.dataTransfer.files?.[0]
     if (!file) return
     setImage(file)
-    const reader = new FileReader()
-    reader.onload = () => setImagePreview(reader.result as string)
-    reader.readAsDataURL(file)
+    normalizeToJpeg(file)
+      .then(dataUrl => setImagePreview(dataUrl))
+      .catch(() => {
+        const reader = new FileReader()
+        reader.onload = () => setImagePreview(reader.result as string)
+        reader.readAsDataURL(file)
+      })
   }
 
   async function handleGenerate() {
@@ -177,9 +218,9 @@ ${jsonStructure}`
       const content: ContentItem[] = []
 
       if (image && imagePreview) {
+        // imagePreview har doim canvas orqali JPEG ga normalize qilingan
         const base64 = imagePreview.split(',')[1]
-        const mediaType = image.type || 'image/jpeg'
-        content.push({ type: 'image', source: { type: 'base64', media_type: mediaType, data: base64 } })
+        content.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: base64 } })
       }
       content.push({ type: 'text', text: prompt })
 
@@ -243,8 +284,34 @@ ${jsonStructure}`
   const limit = selectedPlatform.limits
 
   return (
-    <div style={{ minHeight: '100vh', background: '#03030a', color: '#f1f1ff', fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+    <div className="min-h-screen flex" style={{ background: '#03030a', color: '#f1f1ff', fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
       <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
+
+      {/* Sidebar */}
+      <aside className="hidden lg:flex w-64 flex-col border-r border-slate-800 bg-slate-950/90 flex-shrink-0">
+        <div className="flex items-center gap-3 px-6 py-5 border-b border-slate-800">
+          <Link href="/" className="flex items-center gap-3">
+            <span className="text-2xl">⛵</span>
+            <span className="font-bold text-lg" style={{background:'linear-gradient(90deg,#818cf8,#38bdf8)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent'}}>YELKEN.AI</span>
+          </Link>
+        </div>
+        <nav className="flex-1 px-3 py-6 space-y-1">
+          <p className="px-3 mb-3 text-xs font-semibold text-slate-500 uppercase tracking-widest">Menyu</p>
+          <Link href="/dashboard" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all"><span>▣</span>Mening sahifam</Link>
+          <div className="pt-4">
+            <p className="px-3 mb-3 text-xs font-semibold text-slate-500 uppercase tracking-widest">Xizmatlar</p>
+            <Link href="/dashboard/infografika" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all"><span>🖼️</span>AI Infografika</Link>
+            <Link href="/dashboard/matn" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium bg-indigo-600/20 text-indigo-300 ring-1 ring-indigo-500/30"><span>✍️</span>Matn Yozish</Link>
+            {['🎬 Video Reklama','🎙️ Ovoz Sintezi','🎨 Brend Kit','📊 Raqobat Tahlili'].map(s=>(<button key={s} disabled className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-600 cursor-not-allowed">{s}</button>))}
+          </div>
+        </nav>
+        <div className="px-3 py-4 border-t border-slate-800">
+          <Link href="/dashboard" className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-slate-800/60 transition">← Orqaga</Link>
+        </div>
+      </aside>
+
+      {/* Main content */}
+      <div className="flex-1 flex flex-col min-w-0">
 
       {/* Header */}
       <div style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(3,3,10,0.9)', backdropFilter: 'blur(20px)', padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 16, position: 'sticky', top: 0, zIndex: 10 }}>
@@ -440,6 +507,7 @@ ${jsonStructure}`
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   )
