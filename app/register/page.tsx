@@ -35,46 +35,85 @@ export default function RegisterPage() {
 
   const inputStyle: React.CSSProperties = {
     width: '100%', boxSizing: 'border-box',
-    background: 'rgba(255,255,255,0.04)',
-    border: '1px solid var(--border)',
-    borderRadius: 12, padding: '12px 16px',
-    fontSize: 14, color: 'var(--text)',
-    outline: 'none', transition: 'border-color 0.2s',
+    background: 'rgba(255,255,255,0.03)',
+    border: '1px solid rgba(255,255,255,0.08)',
+    borderRadius: 12, padding: '13px 16px',
+    fontSize: 14, color: '#f1f1ff',
+    outline: 'none', transition: 'border-color 0.2s, box-shadow 0.2s',
     fontFamily: 'inherit',
   }
 
   const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
-    e.target.style.borderColor = 'rgba(124,58,237,0.55)'
+    e.target.style.borderColor = 'rgba(129,140,248,0.5)'
+    e.target.style.boxShadow = '0 0 0 3px rgba(129,140,248,0.08)'
   }
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-    e.target.style.borderColor = 'var(--border)'
+    e.target.style.borderColor = 'rgba(255,255,255,0.08)'
+    e.target.style.boxShadow = 'none'
   }
 
   return (
-    <main style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', position: 'relative', overflow: 'hidden' }}>
+    <main style={{
+      minHeight: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '24px',
+      position: 'relative',
+      overflow: 'hidden',
+      background: '#03030a',
+      fontFamily: 'Plus Jakarta Sans, sans-serif',
+    }}>
 
-      {/* Background orbs */}
+      {/* Grid background */}
+      <div style={{
+        position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0,
+        backgroundImage: 'linear-gradient(rgba(129,140,248,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(129,140,248,0.03) 1px, transparent 1px)',
+        backgroundSize: '72px 72px',
+      }} />
+
+      {/* Orbs */}
       <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0 }}>
-        <div style={{ position: 'absolute', width: 560, height: 560, borderRadius: '50%', background: 'radial-gradient(circle, rgba(124,58,237,0.13) 0%, transparent 70%)', top: -160, left: -80 }} />
-        <div style={{ position: 'absolute', width: 420, height: 420, borderRadius: '50%', background: 'radial-gradient(circle, rgba(37,99,235,0.09) 0%, transparent 70%)', bottom: -100, right: -80 }} />
+        <div style={{ position: 'absolute', width: 600, height: 600, borderRadius: '50%', background: 'radial-gradient(circle, rgba(129,140,248,0.07) 0%, transparent 70%)', top: -200, left: -100 }} />
+        <div style={{ position: 'absolute', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(56,189,248,0.05) 0%, transparent 70%)', bottom: -100, right: -80 }} />
       </div>
 
       <div style={{ width: '100%', maxWidth: 440, position: 'relative', zIndex: 1 }}>
 
         {/* Logo */}
-        <div style={{ textAlign: 'center', marginBottom: 36 }}>
+        <div style={{ textAlign: 'center', marginBottom: 40 }}>
           <Link href="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: 24 }}>⛵</span>
-            <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 22, background: 'linear-gradient(135deg, #a78bfa, #60a5fa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>YELKEN.AI</span>
+            <span style={{ fontSize: 26 }}>⛵</span>
+            <span style={{
+              fontFamily: 'Space Grotesk, sans-serif',
+              fontWeight: 700, fontSize: 24,
+              background: 'linear-gradient(90deg, #818cf8, #38bdf8)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              display: 'inline-block',
+            }}>YELKEN.AI</span>
           </Link>
-          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8 }}>Bepul hisob yarating</p>
+          <p style={{ fontSize: 13, color: 'rgba(241,241,255,0.4)', marginTop: 10 }}>Bepul hisob yarating</p>
         </div>
 
         {/* Card */}
-        <div className="card-bg border-glow" style={{ padding: '36px 32px', backdropFilter: 'blur(16px)' }}>
+        <div style={{
+          background: '#070710',
+          border: '1px solid rgba(255,255,255,0.07)',
+          borderRadius: 20,
+          padding: '36px 32px',
+          backdropFilter: 'blur(20px)',
+          boxShadow: '0 24px 64px rgba(0,0,0,0.4)',
+        }}>
 
           {/* Free plan badge */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(52,211,153,0.07)', border: '1px solid rgba(52,211,153,0.18)', borderRadius: 12, padding: '10px 14px', marginBottom: 24 }}>
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 10,
+            background: 'rgba(52,211,153,0.06)',
+            border: '1px solid rgba(52,211,153,0.15)',
+            borderRadius: 12, padding: '10px 14px', marginBottom: 24,
+          }}>
             <span>🎁</span>
             <div>
               <div style={{ fontSize: 13, fontWeight: 600, color: '#34d399' }}>Bepul plan — hozir faol</div>
@@ -82,30 +121,36 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
 
             {/* Email */}
             <div>
-              <label style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 8, fontWeight: 500 }}>Elektron pochta</label>
+              <label style={{ display: 'block', fontSize: 13, color: 'rgba(241,241,255,0.5)', marginBottom: 8, fontWeight: 500 }}>Elektron pochta</label>
               <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="siz@example.com" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
             </div>
 
             {/* Password */}
             <div>
-              <label style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 8, fontWeight: 500 }}>Parol</label>
+              <label style={{ display: 'block', fontSize: 13, color: 'rgba(241,241,255,0.5)', marginBottom: 8, fontWeight: 500 }}>Parol</label>
               <input type="password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="Kamida 6 ta belgi" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
             </div>
 
             {/* Confirm */}
             <div>
-              <label style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 8, fontWeight: 500 }}>Parolni tasdiqlang</label>
+              <label style={{ display: 'block', fontSize: 13, color: 'rgba(241,241,255,0.5)', marginBottom: 8, fontWeight: 500 }}>Parolni tasdiqlang</label>
               <input type="password" required value={confirm} onChange={e => setConfirm(e.target.value)} placeholder="••••••••" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
             </div>
 
             {/* Error */}
             {error && (
-              <div style={{ borderRadius: 10, background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)', padding: '10px 14px', fontSize: 13, color: '#f87171' }}>
-                {error}
+              <div style={{
+                borderRadius: 10,
+                background: 'rgba(239,68,68,0.08)',
+                border: '1px solid rgba(239,68,68,0.2)',
+                padding: '10px 14px',
+                fontSize: 13, color: '#f87171',
+              }}>
+                ⚠️ {error}
               </div>
             )}
 
@@ -113,41 +158,62 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary"
-              style={{ width: '100%', marginTop: 4, opacity: loading ? 0.6 : 1, cursor: loading ? 'not-allowed' : 'pointer' }}
+              style={{
+                width: '100%', marginTop: 4,
+                height: 48, borderRadius: 12,
+                border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
+                background: 'linear-gradient(135deg, #818cf8, #38bdf8)',
+                color: '#fff', fontSize: 15, fontWeight: 700,
+                fontFamily: 'inherit',
+                opacity: loading ? 0.6 : 1,
+                boxShadow: '0 4px 20px rgba(129,140,248,0.3)',
+                transition: 'opacity 0.2s',
+              }}
             >
-              {loading ? "Yaratilmoqda..." : "⚡ Bepul boshlash"}
+              {loading ? "Yaratilmoqda..." : "Bepul boshlash →"}
             </button>
 
           </form>
 
           {/* Terms */}
-          <p style={{ textAlign: 'center', fontSize: 12, color: 'rgba(241,241,255,0.22)', marginTop: 16, lineHeight: 1.6 }}>
+          <p style={{ textAlign: 'center', fontSize: 12, color: 'rgba(241,241,255,0.22)', marginTop: 20, lineHeight: 1.6 }}>
             Davom etish orqali{' '}
-            <a href="#" style={{ color: '#a78bfa', textDecoration: 'none' }}>Foydalanish shartlari</a>
+            <a href="#" style={{ color: '#818cf8', textDecoration: 'none' }}>Foydalanish shartlari</a>
             {' '}va{' '}
-            <a href="#" style={{ color: '#a78bfa', textDecoration: 'none' }}>Maxfiylik siyosati</a>
+            <a href="#" style={{ color: '#818cf8', textDecoration: 'none' }}>Maxfiylik siyosati</a>
             {' '}ga rozilik bildirasiz.
           </p>
 
           {/* Divider */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '20px 0' }}>
-            <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '24px 0' }}>
+            <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
             <span style={{ fontSize: 12, color: 'rgba(241,241,255,0.2)' }}>allaqachon hisobingiz bormi?</span>
-            <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
+            <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
           </div>
 
-          <Link href="/login" className="btn-ghost" style={{ width: '100%', boxSizing: 'border-box', justifyContent: 'center' }}>
+          <Link
+            href="/login"
+            style={{
+              display: 'flex', justifyContent: 'center', alignItems: 'center',
+              width: '100%', boxSizing: 'border-box',
+              height: 46, borderRadius: 12,
+              border: '1px solid rgba(255,255,255,0.1)',
+              background: 'rgba(255,255,255,0.04)',
+              color: '#f1f1ff', fontSize: 14, fontWeight: 500,
+              textDecoration: 'none', transition: 'background 0.2s',
+            }}
+          >
             Kirish →
           </Link>
         </div>
 
-        {/* Trust */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 24, marginTop: 24, flexWrap: 'wrap' }}>
+        {/* Trust badges */}
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 24, marginTop: 28, flexWrap: 'wrap' }}>
           {['🔒 SSL himoya', '✓ Spam yo\'q', '⚡ Darhol faol'].map(t => (
             <span key={t} style={{ fontSize: 12, color: 'rgba(241,241,255,0.2)' }}>{t}</span>
           ))}
         </div>
+
       </div>
     </main>
   )
