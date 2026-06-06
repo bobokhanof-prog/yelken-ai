@@ -10,33 +10,36 @@ const services = [
     title: 'AI Infografika',
     desc: "Mahsulot uchun professional infografika yarating",
     badge: 'Mashhur',
-    badgeColor: 'bg-indigo-500/20 text-indigo-300 ring-indigo-500/30',
-    accent: 'from-indigo-500 to-purple-500',
+    badgeColor: '#818cf8',
+    accent: 'linear-gradient(135deg, #818cf8, #38bdf8)',
     href: '/dashboard/infografika',
+    disabled: false,
   },
   {
     icon: '🎬',
     title: 'Video Reklama',
     desc: 'Qisqa formatli video kontentlar',
     badge: 'Yangi',
-    badgeColor: 'bg-emerald-500/20 text-emerald-300 ring-emerald-500/30',
-    accent: 'from-emerald-500 to-teal-500',
+    badgeColor: '#34d399',
+    accent: 'linear-gradient(135deg, #34d399, #38bdf8)',
+    disabled: false,
   },
   {
     icon: '✍️',
     title: 'Matn Yozish',
     desc: "Sotuvga yo'naltirilgan sarlavha va tavsiflar",
     badge: 'Beta',
-    badgeColor: 'bg-amber-500/20 text-amber-300 ring-amber-500/30',
-    accent: 'from-amber-500 to-orange-500',
+    badgeColor: '#fb923c',
+    accent: 'linear-gradient(135deg, #fb923c, #f59e0b)',
+    disabled: false,
   },
   {
     icon: '🎙️',
     title: 'Ovoz Sintezi',
     desc: 'Tabiiy ovozli audio narratsiya',
     badge: 'Tez kunda',
-    badgeColor: 'bg-slate-500/20 text-slate-400 ring-slate-500/30',
-    accent: 'from-pink-500 to-rose-500',
+    badgeColor: '#64748b',
+    accent: 'linear-gradient(135deg, #e879f9, #ec4899)',
     disabled: true,
   },
   {
@@ -44,28 +47,30 @@ const services = [
     title: 'Brend Kit',
     desc: "Mahalliy bozorga mos brend uslubi",
     badge: 'Pro',
-    badgeColor: 'bg-violet-500/20 text-violet-300 ring-violet-500/30',
-    accent: 'from-violet-500 to-fuchsia-500',
+    badgeColor: '#a78bfa',
+    accent: 'linear-gradient(135deg, #a78bfa, #e879f9)',
+    disabled: false,
   },
   {
     icon: '📊',
     title: 'Raqobat Tahlili',
     desc: "Bozor va raqobatchilar tahlili",
     badge: 'Mashhur',
-    badgeColor: 'bg-indigo-500/20 text-indigo-300 ring-indigo-500/30',
-    accent: 'from-sky-500 to-blue-500',
+    badgeColor: '#38bdf8',
+    accent: 'linear-gradient(135deg, #38bdf8, #818cf8)',
+    disabled: false,
   },
 ]
 
 const stats = [
-  { label: "Yaratilgan kontent", value: '0', unit: 'ta', icon: '⚡', change: null },
-  { label: "Bepul kredit", value: '5', unit: 'ta', icon: '🎁', change: null },
-  { label: 'Konversiya', value: '—', unit: '', icon: '📈', change: null },
-  { label: "Faol tarif", value: 'Bepul', unit: '', icon: '💎', change: null },
+  { label: "Yaratilgan kontent", value: '0', unit: 'ta', icon: '⚡' },
+  { label: "Bepul kredit", value: '5', unit: 'ta', icon: '🎁' },
+  { label: 'Konversiya', value: '—', unit: '', icon: '📈' },
+  { label: "Faol tarif", value: 'Bepul', unit: '', icon: '💎' },
 ]
 
 const navItems = [
-  { icon: '▣', label: 'Dashboard', href: '/dashboard', active: true },
+  { icon: '▣', label: 'Mening sahifam', href: '/dashboard', active: true },
   { icon: '⚡', label: "Loyihalar", href: '#', active: false },
   { icon: '📁', label: "Kutubxona", href: '#', active: false },
   { icon: '📊', label: 'Tahlil', href: '#', active: false },
@@ -98,8 +103,8 @@ export default function DashboardPage() {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: '#03030a' }}>
         <div className="flex flex-col items-center gap-4">
-          <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-blue-400 animate-pulse" />
-          <p className="text-slate-400 text-sm">Yuklanmoqda...</p>
+          <div className="h-10 w-10 rounded-full animate-pulse" style={{ background: 'linear-gradient(135deg, #818cf8, #38bdf8)' }} />
+          <p className="text-sm" style={{ color: 'rgba(241,241,255,0.45)' }}>Yuklanmoqda...</p>
         </div>
       </div>
     )
@@ -108,45 +113,54 @@ export default function DashboardPage() {
   const initials = userEmail ? userEmail[0].toUpperCase() : 'U'
 
   return (
-    <div className="min-h-screen flex" style={{ background: '#03030a' }}>
+    <div className="min-h-screen flex" style={{ background: '#03030a', color: '#f1f1ff' }}>
 
-      {/* Mobile sidebar backdrop */}
+      {/* Mobile backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-20 bg-black/60 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-20 lg:hidden"
+          style={{ background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)' }}
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* ── Sidebar ── */}
-      <aside className={`
-        fixed inset-y-0 left-0 z-30 w-64 flex flex-col border-r border-slate-800 bg-slate-950/90 backdrop-blur
-        transition-transform duration-300
-        ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
-        lg:relative lg:translate-x-0
-      `}>
+      <aside
+        className={`fixed inset-y-0 left-0 z-30 w-64 flex flex-col transition-transform duration-300 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:relative lg:translate-x-0`}
+        style={{
+          background: '#070710',
+          borderRight: '1px solid rgba(255,255,255,0.06)',
+        }}
+      >
         {/* Logo */}
-        <div className="flex items-center gap-3 px-6 py-5 border-b border-slate-800">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-400 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-indigo-500/20">
-              YA
-            </div>
-            <span className="text-white font-semibold tracking-wide">YELKEN.AI</span>
+        <div className="flex items-center gap-3 px-6 py-5" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+          <Link href="/" className="flex items-center gap-2 no-underline">
+            <span className="text-2xl">⛵</span>
+            <span className="font-bold text-lg tracking-tight" style={{
+              background: 'linear-gradient(90deg, #818cf8, #38bdf8)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}>
+              YELKEN.AI
+            </span>
           </Link>
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
-          <p className="px-3 mb-3 text-xs font-semibold text-slate-500 uppercase tracking-widest">Menyu</p>
+        <nav className="flex-1 px-3 py-6 overflow-y-auto" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+          <p className="px-3 mb-3 text-xs font-semibold uppercase tracking-widest" style={{ color: 'rgba(241,241,255,0.25)' }}>Menyu</p>
           {navItems.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                item.active
-                  ? 'bg-indigo-600/20 text-indigo-300 ring-1 ring-indigo-500/30'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
-              }`}
+              className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all no-underline"
+              style={item.active ? {
+                background: 'rgba(129,140,248,0.12)',
+                color: '#818cf8',
+                boxShadow: 'inset 0 0 0 1px rgba(129,140,248,0.25)',
+              } : {
+                color: 'rgba(241,241,255,0.45)',
+              }}
             >
               <span className="text-base">{item.icon}</span>
               {item.label}
@@ -154,12 +168,13 @@ export default function DashboardPage() {
           ))}
 
           <div className="pt-6">
-            <p className="px-3 mb-3 text-xs font-semibold text-slate-500 uppercase tracking-widest">Xizmatlar</p>
+            <p className="px-3 mb-3 text-xs font-semibold uppercase tracking-widest" style={{ color: 'rgba(241,241,255,0.25)' }}>Xizmatlar</p>
             {services.map((s) => (
               <button
                 key={s.title}
                 disabled={s.disabled}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-left"
+                style={{ color: 'rgba(241,241,255,0.45)', background: 'transparent', border: 'none', cursor: s.disabled ? 'not-allowed' : 'pointer', opacity: s.disabled ? 0.4 : 1 }}
               >
                 <span>{s.icon}</span>
                 {s.title}
@@ -168,150 +183,156 @@ export default function DashboardPage() {
           </div>
         </nav>
 
-        {/* User section */}
-        <div className="px-3 py-4 border-t border-slate-800">
-          <div className="flex items-center gap-3 px-3 py-3 rounded-xl bg-slate-800/50 ring-1 ring-slate-700/50">
-            <div className="h-8 w-8 rounded-full bg-gradient-to-br from-indigo-500 to-blue-400 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+        {/* User */}
+        <div className="px-3 py-4" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+          <div className="flex items-center gap-3 px-3 py-3 rounded-xl" style={{ background: 'rgba(255,255,255,0.04)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.07)' }}>
+            <div className="h-8 w-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style={{ background: 'linear-gradient(135deg, #818cf8, #38bdf8)' }}>
               {initials}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm text-white font-medium truncate">{userEmail}</p>
-              <p className="text-xs text-slate-400">Bepul tarif</p>
+              <p className="text-sm font-medium truncate" style={{ color: '#f1f1ff' }}>{userEmail}</p>
+              <p className="text-xs" style={{ color: 'rgba(241,241,255,0.35)' }}>Bepul tarif</p>
             </div>
-            <button
-              onClick={handleSignOut}
-              title="Chiqish"
-              className="text-slate-500 hover:text-red-400 transition text-lg flex-shrink-0"
-            >
+            <button onClick={handleSignOut} title="Chiqish" className="text-lg flex-shrink-0 transition" style={{ color: 'rgba(241,241,255,0.3)', background: 'none', border: 'none', cursor: 'pointer' }}>
               ↪
             </button>
           </div>
         </div>
       </aside>
 
-      {/* ── Main content ── */}
+      {/* ── Main ── */}
       <div className="flex-1 flex flex-col min-w-0">
 
-        {/* Top bar */}
-        <header className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+        {/* Topbar */}
+        <header
+          className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4"
+          style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(3,3,10,0.85)', backdropFilter: 'blur(20px)' }}
+        >
           <div className="flex items-center gap-4">
-            <button
-              className="lg:hidden text-slate-400 hover:text-white transition"
-              onClick={() => setSidebarOpen(true)}
-            >
+            <button className="lg:hidden transition" style={{ color: 'rgba(241,241,255,0.45)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.2rem' }} onClick={() => setSidebarOpen(true)}>
               ☰
             </button>
             <div>
-              <h1 className="text-white font-semibold text-lg leading-none">Dashboard</h1>
-              <p className="text-slate-400 text-xs mt-0.5">Xush kelibsiz 👋</p>
+              <h1 className="font-semibold text-lg leading-none" style={{ color: '#f1f1ff' }}>Mening sahifam</h1>
+              <p className="text-xs mt-0.5" style={{ color: 'rgba(241,241,255,0.45)' }}>Xush kelibsiz 👋</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Plan badge */}
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300 ring-1 ring-indigo-500/30">
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium" style={{ background: 'rgba(129,140,248,0.1)', color: '#818cf8', boxShadow: 'inset 0 0 0 1px rgba(129,140,248,0.25)' }}>
               💎 Bepul tarif
             </span>
             <Link
               href="#"
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-4 text-sm font-medium text-white transition shadow-lg shadow-indigo-500/20"
+              className="inline-flex h-9 items-center gap-2 rounded-lg px-4 text-sm font-semibold text-white transition no-underline"
+              style={{ background: 'linear-gradient(135deg, #818cf8, #38bdf8)', boxShadow: '0 4px 16px rgba(129,140,248,0.3)' }}
             >
               ↑ Upgrade
             </Link>
-            <div className="h-9 w-9 rounded-full bg-gradient-to-br from-indigo-500 to-blue-400 flex items-center justify-center text-white text-sm font-bold">
+            <div className="h-9 w-9 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ background: 'linear-gradient(135deg, #818cf8, #38bdf8)' }}>
               {initials}
             </div>
           </div>
         </header>
 
-        {/* Page body */}
-        <main className="flex-1 p-6 space-y-8 overflow-y-auto">
+        {/* Body */}
+        <main className="flex-1 p-6 overflow-y-auto" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
 
           {/* Welcome banner */}
-          <div className="relative overflow-hidden rounded-2xl border border-indigo-500/20 bg-gradient-to-r from-indigo-900/40 via-slate-900/60 to-slate-900/40 p-6">
-            <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/5 to-transparent" />
+          <div className="relative overflow-hidden rounded-2xl p-6" style={{
+            background: 'linear-gradient(135deg, rgba(129,140,248,0.1), rgba(56,189,248,0.05))',
+            border: '1px solid rgba(129,140,248,0.2)',
+          }}>
+            <div style={{
+              position: 'absolute', inset: 0,
+              background: 'radial-gradient(ellipse at 0% 50%, rgba(129,140,248,0.08), transparent)',
+              pointerEvents: 'none',
+            }} />
             <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-bold text-white">Boshlang'ich rejaga xush kelibsiz!</h2>
-                <p className="mt-1 text-slate-300 text-sm">
-                  Sizda <span className="text-indigo-300 font-semibold">5 ta bepul kredit</span> bor. Birinchi kontentingizni yarating.
+                <h2 className="text-xl font-bold" style={{ color: '#f1f1ff' }}>Boshlang'ich rejaga xush kelibsiz!</h2>
+                <p className="mt-1 text-sm" style={{ color: 'rgba(241,241,255,0.6)' }}>
+                  Sizda <span style={{ color: '#818cf8', fontWeight: 600 }}>5 ta bepul kredit</span> bor. Birinchi kontentingizni yarating.
                 </p>
               </div>
               <Link
                 href="#services"
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 text-sm font-medium text-white transition shadow-lg shadow-indigo-500/20 flex-shrink-0"
+                className="inline-flex h-10 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white transition no-underline flex-shrink-0"
+                style={{ background: 'linear-gradient(135deg, #818cf8, #38bdf8)', boxShadow: '0 4px 20px rgba(129,140,248,0.3)' }}
               >
                 Boshlash →
               </Link>
             </div>
           </div>
 
-          {/* Stats grid */}
+          {/* Stats */}
           <div>
-            <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-4">Statistika</h2>
+            <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'rgba(241,241,255,0.3)' }}>Statistika</p>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 hover:border-slate-700 transition"
+                  className="rounded-2xl p-5 transition"
+                  style={{ background: '#070710', border: '1px solid rgba(255,255,255,0.06)' }}
                 >
-                  <div className="flex items-start justify-between">
-                    <span className="text-2xl">{stat.icon}</span>
-                  </div>
+                  <span className="text-2xl">{stat.icon}</span>
                   <div className="mt-3 flex items-end gap-1">
-                    <span className="text-3xl font-extrabold text-white">{stat.value}</span>
-                    {stat.unit && <span className="mb-0.5 text-sm text-slate-400">{stat.unit}</span>}
+                    <span className="text-3xl font-extrabold" style={{ color: '#f1f1ff' }}>{stat.value}</span>
+                    {stat.unit && <span className="mb-0.5 text-sm" style={{ color: 'rgba(241,241,255,0.4)' }}>{stat.unit}</span>}
                   </div>
-                  <p className="mt-1 text-xs text-slate-400">{stat.label}</p>
+                  <p className="mt-1 text-xs" style={{ color: 'rgba(241,241,255,0.4)' }}>{stat.label}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Services grid */}
+          {/* Services */}
           <div id="services">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-widest">Xizmatlar</h2>
-              <span className="text-xs text-slate-500">6 ta xizmat mavjud</span>
+              <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'rgba(241,241,255,0.3)' }}>Xizmatlar</p>
+              <span className="text-xs" style={{ color: 'rgba(241,241,255,0.25)' }}>6 ta xizmat mavjud</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
               {services.map((service) => (
                 <div
                   key={service.title}
-                  className={`group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition-all duration-200 ${
-                    service.disabled
-                      ? 'opacity-50 cursor-not-allowed'
-                      : 'hover:border-slate-600 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/30 cursor-pointer'
-                  }`}
+                  className="group relative overflow-hidden rounded-2xl p-6 transition-all duration-200 flex flex-col"
+                  style={{
+                    background: '#070710',
+                    border: '1px solid rgba(255,255,255,0.06)',
+                    opacity: service.disabled ? 0.5 : 1,
+                    cursor: service.disabled ? 'not-allowed' : 'pointer',
+                  }}
                 >
-                  {/* gradient glow on hover */}
-                  {!service.disabled && (
-                    <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br ${service.accent} pointer-events-none`}
-                      style={{ opacity: 0 }}
-                      onMouseEnter={e => (e.currentTarget.style.opacity = '0.04')}
-                      onMouseLeave={e => (e.currentTarget.style.opacity = '0')}
-                    />
-                  )}
-
                   <div className="flex items-start justify-between mb-4">
-                    <div className={`h-12 w-12 rounded-2xl bg-gradient-to-br ${service.accent} flex items-center justify-center text-2xl shadow-lg`}>
+                    <div className="h-12 w-12 rounded-2xl flex items-center justify-center text-2xl" style={{ background: service.accent }}>
                       {service.icon}
                     </div>
-                    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ${service.badgeColor}`}>
+                    <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold" style={{
+                      background: `${service.badgeColor}18`,
+                      color: service.badgeColor,
+                      boxShadow: `inset 0 0 0 1px ${service.badgeColor}40`,
+                    }}>
                       {service.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-semibold text-white mb-1">{service.title}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">{service.desc}</p>
+                  <div className="flex-1">
+                    <h3 className="text-base font-semibold mb-1" style={{ color: '#f1f1ff' }}>{service.title}</h3>
+                    <p className="text-sm leading-relaxed" style={{ color: 'rgba(241,241,255,0.45)' }}>{service.desc}</p>
+                  </div>
 
-                  <div className="mt-5">
+                  <div className="mt-5 flex-shrink-0">
                     {service.disabled ? (
-                      <span className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-slate-800 px-4 text-xs font-medium text-slate-500 ring-1 ring-slate-700">
+                      <span className="inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-medium" style={{ background: 'rgba(255,255,255,0.05)', color: 'rgba(241,241,255,0.3)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)' }}>
                         🔒 Tez kunda
                       </span>
                     ) : (
-                      <Link href={(service as typeof service & { href?: string }).href ?? '#'} className={`inline-flex h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r ${service.accent} px-4 text-xs font-semibold text-white shadow-md transition hover:opacity-90`}>
+                      <Link
+                        href={(service as typeof service & { href?: string }).href ?? '#'}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-xl px-4 text-xs font-semibold text-white transition no-underline"
+                        style={{ background: service.accent, boxShadow: '0 4px 14px rgba(129,140,248,0.2)' }}
+                      >
                         Boshlash →
                       </Link>
                     )}
@@ -323,23 +344,18 @@ export default function DashboardPage() {
 
           {/* Recent activity */}
           <div>
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-widest">
-                So'nggi faollik
-              </h2>
-            </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+            <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'rgba(241,241,255,0.3)' }}>So&apos;nggi faollik</p>
+            <div className="rounded-2xl overflow-hidden" style={{ background: '#070710', border: '1px solid rgba(255,255,255,0.06)' }}>
               <div className="flex flex-col items-center justify-center py-16 text-center px-6">
-                <div className="h-16 w-16 rounded-2xl bg-slate-800 flex items-center justify-center text-3xl mb-4">
+                <div className="h-16 w-16 rounded-2xl flex items-center justify-center text-3xl mb-4" style={{ background: 'rgba(255,255,255,0.04)' }}>
                   📭
                 </div>
-                <p className="text-slate-300 font-medium">Hali hech narsa yaratilmagan</p>
-                <p className="text-slate-500 text-sm mt-1">
-                  Birinchi kontentingizni yarating va bu yerda ko'ring
-                </p>
+                <p className="font-medium" style={{ color: '#f1f1ff' }}>Hali hech narsa yaratilmagan</p>
+                <p className="text-sm mt-1" style={{ color: 'rgba(241,241,255,0.35)' }}>Birinchi kontentingizni yarating va bu yerda ko&apos;ring</p>
                 <Link
                   href="#services"
-                  className="mt-5 inline-flex h-9 items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 text-sm font-medium text-white transition"
+                  className="mt-5 inline-flex h-9 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-white transition no-underline"
+                  style={{ background: 'linear-gradient(135deg, #818cf8, #38bdf8)' }}
                 >
                   Xizmatni tanlang →
                 </Link>
@@ -348,31 +364,16 @@ export default function DashboardPage() {
           </div>
 
           {/* Upgrade CTA */}
-          <div className="relative overflow-hidden rounded-2xl border border-slate-700 bg-gradient-to-r from-slate-900 to-slate-900 p-px">
-            <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-blue-500 opacity-20 rounded-2xl" />
-            <div className="relative rounded-2xl bg-slate-900/95 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-1">Pro tarif</p>
-                <h3 className="text-lg font-bold text-white">Cheksiz imkoniyatlarga ega bo'ling</h3>
-                <p className="text-slate-400 text-sm mt-1">
-                  Video yaratish, matn yozish, prioritet support — oyiga atigi{' '}
-                  <span className="text-white font-semibold">79 000 so'm</span>
-                </p>
-              </div>
-              <div className="flex gap-3 flex-shrink-0">
-                <Link
-                  href="/#pricing"
-                  className="inline-flex h-10 items-center rounded-xl border border-slate-700 bg-slate-800 px-4 text-sm font-medium text-slate-200 hover:bg-slate-700 transition"
-                >
-                  Tariflarni ko'rish
-                </Link>
-                <Link
-                  href="#"
-                  className="inline-flex h-10 items-center rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:opacity-90 px-4 text-sm font-semibold text-white transition shadow-lg shadow-indigo-500/20"
-                >
-                  Upgrade →
-                </Link>
-              </div>
+          <div className="relative overflow-hidden rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" style={{ background: '#070710', boxShadow: '0 0 0 1px rgba(129,140,248,0.5), 0 0 0 1px rgba(56,189,248,0.3)' }}>
+            <div style={{ position: 'absolute', inset: 0, borderRadius: '1rem', background: 'linear-gradient(135deg, rgba(129,140,248,0.08), rgba(56,189,248,0.04))', pointerEvents: 'none' }} />
+            <div className="relative">
+              <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: '#818cf8' }}>Pro tarif</p>
+              <h3 className="text-lg font-bold" style={{ color: '#f1f1ff' }}>Cheksiz imkoniyatlarga ega bo&apos;ling</h3>
+              <p className="text-sm mt-1" style={{ color: 'rgba(241,241,255,0.45)' }}>Video yaratish, matn yozish, prioritet support — oyiga atigi <span style={{ color: '#f1f1ff', fontWeight: 600 }}>79 000 so&apos;m</span></p>
+            </div>
+            <div className="flex gap-3 flex-shrink-0 relative">
+              <Link href="/#pricing" className="inline-flex h-10 items-center rounded-xl px-4 text-sm font-medium transition no-underline" style={{ background: 'rgba(255,255,255,0.06)', color: '#f1f1ff', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.1)' }}>Tariflarni ko&apos;rish</Link>
+              <Link href="#" className="inline-flex h-10 items-center rounded-xl px-4 text-sm font-semibold text-white transition no-underline" style={{ background: 'linear-gradient(135deg, #818cf8, #38bdf8)', boxShadow: '0 4px 20px rgba(129,140,248,0.3)' }}>Upgrade →</Link>
             </div>
           </div>
 

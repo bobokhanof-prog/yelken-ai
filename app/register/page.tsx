@@ -33,86 +33,121 @@ export default function RegisterPage() {
     }
   }
 
+  const inputStyle: React.CSSProperties = {
+    width: '100%', boxSizing: 'border-box',
+    background: 'rgba(255,255,255,0.04)',
+    border: '1px solid var(--border)',
+    borderRadius: 12, padding: '12px 16px',
+    fontSize: 14, color: 'var(--text)',
+    outline: 'none', transition: 'border-color 0.2s',
+    fontFamily: 'inherit',
+  }
+
+  const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
+    e.target.style.borderColor = 'rgba(124,58,237,0.55)'
+  }
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    e.target.style.borderColor = 'var(--border)'
+  }
+
   return (
-    <main className="min-h-screen flex items-center justify-center px-4" style={{ background: '#03030a' }}>
-      <div className="w-full max-w-md">
+    <main style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', position: 'relative', overflow: 'hidden' }}>
+
+      {/* Background orbs */}
+      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0 }}>
+        <div style={{ position: 'absolute', width: 560, height: 560, borderRadius: '50%', background: 'radial-gradient(circle, rgba(124,58,237,0.13) 0%, transparent 70%)', top: -160, left: -80 }} />
+        <div style={{ position: 'absolute', width: 420, height: 420, borderRadius: '50%', background: 'radial-gradient(circle, rgba(37,99,235,0.09) 0%, transparent 70%)', bottom: -100, right: -80 }} />
+      </div>
+
+      <div style={{ width: '100%', maxWidth: 440, position: 'relative', zIndex: 1 }}>
+
         {/* Logo */}
-        <div className="mb-8 flex flex-col items-center gap-3">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-500 to-blue-400 flex items-center justify-center text-white font-bold">YA</div>
-            <span className="text-white font-semibold text-lg">YELKEN.AI</span>
+        <div style={{ textAlign: 'center', marginBottom: 36 }}>
+          <Link href="/" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 24 }}>⛵</span>
+            <span style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: 22, background: 'linear-gradient(135deg, #a78bfa, #60a5fa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>YELKEN.AI</span>
           </Link>
-          <h1 className="mt-2 text-2xl font-bold text-white">Ro'yxatdan o'tish</h1>
-          <p className="text-slate-400 text-sm">Birinchi 5 ta bepul — kredit karta shart emas</p>
+          <p style={{ fontSize: 14, color: 'var(--muted)', marginTop: 8 }}>Bepul hisob yarating</p>
         </div>
 
         {/* Card */}
-        <div className="rounded-2xl border border-slate-700 bg-slate-900/80 p-8 shadow-2xl">
-          <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="card-bg border-glow" style={{ padding: '36px 32px', backdropFilter: 'blur(16px)' }}>
+
+          {/* Free plan badge */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(52,211,153,0.07)', border: '1px solid rgba(52,211,153,0.18)', borderRadius: 12, padding: '10px 14px', marginBottom: 24 }}>
+            <span>🎁</span>
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1.5">Elektron pochta</label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                placeholder="siz@example.com"
-                className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-white placeholder-slate-500 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
-              />
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#34d399' }}>Bepul plan — hozir faol</div>
+              <div style={{ fontSize: 12, color: 'rgba(241,241,255,0.3)', marginTop: 2 }}>Kredit karta ma&apos;lumoti shart emas</div>
             </div>
+          </div>
+
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+
+            {/* Email */}
             <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1.5">Parol</label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                placeholder="Kamida 6 ta belgi"
-                className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-white placeholder-slate-500 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-300 mb-1.5">Parolni tasdiqlang</label>
-              <input
-                type="password"
-                required
-                value={confirm}
-                onChange={e => setConfirm(e.target.value)}
-                placeholder="••••••••"
-                className="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-3 text-white placeholder-slate-500 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
-              />
+              <label style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 8, fontWeight: 500 }}>Elektron pochta</label>
+              <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="siz@example.com" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
             </div>
 
+            {/* Password */}
+            <div>
+              <label style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 8, fontWeight: 500 }}>Parol</label>
+              <input type="password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="Kamida 6 ta belgi" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
+            </div>
+
+            {/* Confirm */}
+            <div>
+              <label style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 8, fontWeight: 500 }}>Parolni tasdiqlang</label>
+              <input type="password" required value={confirm} onChange={e => setConfirm(e.target.value)} placeholder="••••••••" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
+            </div>
+
+            {/* Error */}
             {error && (
-              <div className="rounded-lg bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-400">
+              <div style={{ borderRadius: 10, background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)', padding: '10px 14px', fontSize: 13, color: '#f87171' }}>
                 {error}
               </div>
             )}
 
+            {/* Submit */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-12 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-medium transition"
+              className="btn-primary"
+              style={{ width: '100%', marginTop: 4, opacity: loading ? 0.6 : 1, cursor: loading ? 'not-allowed' : 'pointer' }}
             >
-              {loading ? "Ro'yxatdan o'tilmoqda..." : "Bepul boshlash"}
+              {loading ? "Yaratilmoqda..." : "⚡ Bepul boshlash"}
             </button>
+
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-400">
-            Hisobingiz bormi?{' '}
-            <Link href="/login" className="text-indigo-400 hover:text-indigo-300 font-medium">
-              Kirish
-            </Link>
+          {/* Terms */}
+          <p style={{ textAlign: 'center', fontSize: 12, color: 'rgba(241,241,255,0.22)', marginTop: 16, lineHeight: 1.6 }}>
+            Davom etish orqali{' '}
+            <a href="#" style={{ color: '#a78bfa', textDecoration: 'none' }}>Foydalanish shartlari</a>
+            {' '}va{' '}
+            <a href="#" style={{ color: '#a78bfa', textDecoration: 'none' }}>Maxfiylik siyosati</a>
+            {' '}ga rozilik bildirasiz.
           </p>
+
+          {/* Divider */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '20px 0' }}>
+            <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
+            <span style={{ fontSize: 12, color: 'rgba(241,241,255,0.2)' }}>allaqachon hisobingiz bormi?</span>
+            <div style={{ flex: 1, height: 1, background: 'var(--border)' }} />
+          </div>
+
+          <Link href="/login" className="btn-ghost" style={{ width: '100%', boxSizing: 'border-box', justifyContent: 'center' }}>
+            Kirish →
+          </Link>
         </div>
 
-        <p className="mt-4 text-center text-xs text-slate-500">
-          Ro'yxatdan o'tish orqali siz{' '}
-          <a href="#" className="text-slate-400 hover:text-white underline">Foydalanish shartlari</a>
-          {' '}va{' '}
-          <a href="#" className="text-slate-400 hover:text-white underline">Maxfiylik siyosati</a>
-          ga rozilik bildirasiz.
-        </p>
+        {/* Trust */}
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 24, marginTop: 24, flexWrap: 'wrap' }}>
+          {['🔒 SSL himoya', '✓ Spam yo\'q', '⚡ Darhol faol'].map(t => (
+            <span key={t} style={{ fontSize: 12, color: 'rgba(241,241,255,0.2)' }}>{t}</span>
+          ))}
+        </div>
       </div>
     </main>
   )

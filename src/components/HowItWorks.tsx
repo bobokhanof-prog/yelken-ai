@@ -1,30 +1,41 @@
-import React from 'react'
-
+'use client'
 const steps = [
-  { icon: "📤", title: "Rasm yuklang", desc: "Mahsulotingiz uchun yuqori sifatli rasm va fotosuratlarni yuklang." },
-  { icon: "🎨", title: "Uslub tanlang", desc: "Minimal, zamonaviy yoki klassik uslub bo’yicha tanlov qiling." },
-  { icon: "⚡", title: "AI ishga tushadi", desc: "Sun’iy intellekt sizga avtomatik tavsiyalar yaratadi." },
-  { icon: "🚀", title: "Yuklab oling", desc: "Tayyor kontentni tezda yuklab oling va bozorga joylashtiring." },
+  { num: '01', icon: '📤', title: 'Rasm yuklang', desc: "Mahsulot rasmini yuklang. JPG, PNG, WEBP formatlar qabul qilinadi. Minimal o'lcham 300×300 px.", chips: ['Drag & drop', '10MB gacha'] },
+  { num: '02', icon: '🎨', title: 'Platform tanlang', desc: "Uzum, Ozon, Wildberries yoki boshqa platforma uchun format tanlang. O'lchamlar avtomatik mos keladi.", chips: ['6 platforma', 'HD format'] },
+  { num: '03', icon: '⚡', title: 'AI yaratadi', desc: "Bir tugma bosing — AI 30 soniyada professional infografika tayyorlaydi. Siz faqat kutasiz.", chips: ['30 soniya', 'AI texnologiya'] },
+  { num: '04', icon: '🚀', title: 'Yuklab oling', desc: "Tayyor infografikani HD formatda yuklab oling. Marketplace ga to'g'ridan-to'g'ri yuklashga tayyor.", chips: ['PNG · JPG', 'HD sifat'] },
 ]
 
 export default function HowItWorks() {
   return (
-    <section id="how" className="max-w-7xl mx-auto px-6 py-24">
-      <h2 className="text-4xl heading font-bold text-white mb-12">Qanday ishlaydi</h2>
-      <div className="relative">
-        <div className="hidden lg:block absolute left-0 right-0 top-24 h-px bg-slate-700" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((step, index) => (
-            <div key={step.title} className="relative rounded-3xl border border-slate-700 bg-slate-900/80 p-8 text-center shadow-lg shadow-slate-900/30">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-800 text-2xl">{step.icon}</div>
-              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-primary to-secondary text-sm font-semibold text-black">{index + 1}</div>
-              <h3 className="text-lg font-semibold text-white">{step.title}</h3>
-              <p className="mt-3 text-slate-400 leading-7">{step.desc}</p>
-              <div className="mt-6 inline-flex rounded-full bg-slate-800 px-3 py-1 text-sm font-medium text-slate-200 ring-1 ring-slate-700">
-                {index === 0 && 'Mashhur'}
-                {index === 1 && 'Yangi'}
-                {index === 2 && 'Beta'}
-                {index === 3 && 'Tez kunda'}
+    <section id="qanday" style={{ padding: '96px 24px', background: 'rgba(255,255,255,0.01)' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+        <div style={{ textAlign: 'center', marginBottom: 64 }}>
+          <div style={{ display: 'inline-block', fontSize: 12, padding: '5px 14px', borderRadius: 100, border: '1px solid rgba(124,58,237,0.3)', color: '#a78bfa', fontWeight: 600, marginBottom: 16 }}>Jarayon</div>
+          <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', fontWeight: 700, letterSpacing: '-0.03em' }}>
+            4 qadam — natija{' '}
+            <span style={{ background: 'linear-gradient(135deg, #a78bfa, #60a5fa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>tayyor</span>
+          </h2>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, position: 'relative' }}>
+          <div style={{ position: 'absolute', top: 36, left: '12%', right: '12%', height: 1, background: 'linear-gradient(90deg, #7c3aed, #2563eb)', zIndex: 0, opacity: 0.3 }} />
+
+          {steps.map((s, i) => (
+            <div key={i} className="card-bg" style={{ padding: 24, position: 'relative', zIndex: 1, transition: 'transform 0.2s, border-color 0.2s' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-4px)'; (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(124,58,237,0.3)' }}
+              onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)'; (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(255,255,255,0.08)' }}>
+              <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'linear-gradient(135deg, rgba(124,58,237,0.2), rgba(37,99,235,0.1))', border: '1px solid rgba(124,58,237,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, marginBottom: 16, position: 'relative' }}>
+                {s.icon}
+                <span style={{ position: 'absolute', top: -6, right: -6, width: 20, height: 20, borderRadius: '50%', background: 'linear-gradient(135deg, #7c3aed, #2563eb)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, fontWeight: 700, color: 'white' }}>{i + 1}</span>
+              </div>
+              <div style={{ fontSize: 40, fontWeight: 700, color: 'rgba(255,255,255,0.04)', fontFamily: 'Space Grotesk, sans-serif', lineHeight: 1, marginBottom: 8 }}>{s.num}</div>
+              <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{s.title}</h3>
+              <p style={{ fontSize: 13, color: 'rgba(241,241,255,0.45)', lineHeight: 1.65, marginBottom: 14 }}>{s.desc}</p>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {s.chips.map(c => (
+                  <span key={c} style={{ fontSize: 11, padding: '3px 9px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.08)', color: 'rgba(241,241,255,0.4)' }}>{c}</span>
+                ))}
               </div>
             </div>
           ))}
