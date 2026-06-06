@@ -348,21 +348,39 @@ export default function InfografikaPage(){
       const base64=imageDataUrl.split(',')[1]
       const mediaType=imageDataUrl.split(';')[0].split(':')[1]
 
-      const prompt=`Sen YELKEN.AI platformasining professional mahsulot tahlilchisisisan. Foydalanuvchi marketplace infografikasi uchun mahsulot rasmini yukladi.
+      const prompt=`Sen YELKEN.AI platformasining professional mahsulot tahlilchisi va infografika dizaynerisan. Foydalanuvchi marketplace infografikasi uchun mahsulot rasmini yukladi.
 
 ${currentName.trim()?`Foydalanuvchi mahsulot nomini ko'rsatgan: "${currentName}". Bu ma'lumotni asos qilib ol, lekin rasmda ko'ringan narsalar bilan solishtir va to'g'riligini tekshir.`:"Mahsulot nomi ko'rsatilmagan — rasmdan o'zing aniqla."}
-${currentDesc.trim()?`Foydalanuvchi xususiyatlarni ko'rsatgan: "${currentDesc}". Foydalanuvchi yozgan xususiyatlardan minimaldiy foydalanib, rasmda ko'ringan haqiqiy ma'lumotlar bilan boyit va to'g'rila.`:"Xususiyatlar ko'rsatilmagan — rasmdan o'zing aniqla."}
+${currentDesc.trim()?`Foydalanuvchi xususiyatlarni ko'rsatgan: "${currentDesc}". Foydalanuvchi yozgan xususiyatlardan minimal foydalanib, rasmda ko'ringan haqiqiy ma'lumotlar bilan boyit va to'g'rila.`:"Xususiyatlar ko'rsatilmagan — rasmdan o'zing aniqla."}
 
-VAZIFANG:
-1. Rasmni JUDA DIQQAT bilan tahlil qil — mahsulotning aynan o'zini identifikatsiya qil (brend, model, rang, material, o'lcham, versiya)
-2. Internetdagi ma'lumotlar bilan solishtir — mahsulotning haqiqiy texnik xususiyatlarini aniqlashga harakat qil
-3. Faqat rasmda KO'RINADIGAN va HAQIQIY ma'lumotlarni yoz — hech qachon taxmin qilma yoki to'qima
-4. O'zbek tilida yoz (lotin alifbosi, grammatik xatosiz)
+ASOSIY VAZIFANG — INFOGRAFIKA UCHUN MA'LUMOT TAYYORLASH:
 
-CHIQARISH FORMATI — faqat sof JSON, boshqa hech narsa:
+1. MAHSULOT IDENTIFIKATSIYASI:
+   - Rasmni JUDA DIQQAT bilan tahlil qil
+   - Mahsulotning aynan o'zini aniqlash: brend, model, rang, material, o'lcham, versiya
+   - Internetdagi ma'lumotlar bilan taqqoslab haqiqiy texnik xususiyatlarni aniqlashga harakat qil
+   - FAQAT rasmda KO'RINADIGAN va HAQIQIY ma'lumotlarni ishlat — hech qachon taxmin qilma
+
+2. LEADER LINE ANNOTATSIYALARI (Dynamic Pointer System):
+   - Mahsulotning ANIQ fizik qismlarini identifikatsiya qil (masalan: kamera teshigi, tugma, material, rang)
+   - Har bir fizik qism uchun O'ZBEK TILIDA qisqa, aniq annotatsiya tayyorla
+   - Bu annotatsiyalar leader linelarda ko'rsatiladi — juda qisqa va informatsion bo'lsin
+
+3. DIZAYN TALABLARI:
+   - Barcha matnlar O'ZBEK LOTINCHA alifbosida, grammatik xatosiz
+   - 5% marketplace safe-zone: chetlardan 5% ichkariga — hech qanday matn chiqmasin
+   - Elite matte finish: professional OLED ko'rinish
+   - Zero text truncation — barcha belgilar to'liq ko'rinsin
+
+CHIQARISH FORMATI — faqat sof JSON, boshqa hech narsa yozma:
 {
   "name": "mahsulot nomi (brend + model + asosiy xususiyat, max 50 belgi, o'zbekcha)",
   "features": "3-4 ta aniq xususiyat · bilan ajratilgan (masalan: Premium silikon · MagSafe mos · Kamera himoyasi · Zarba o'tkazmas)",
+  "annotations": [
+    {"part": "mahsulot qismining nomi", "label": "qisqa o'zbekcha annotatsiya"},
+    {"part": "mahsulot qismining nomi", "label": "qisqa o'zbekcha annotatsiya"},
+    {"part": "mahsulot qismining nomi", "label": "qisqa o'zbekcha annotatsiya"}
+  ],
   "price": ""
 }`
 
