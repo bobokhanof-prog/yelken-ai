@@ -19,7 +19,10 @@
       "Bash(~/bin/gh --version)",
       "Bash(curl -sL https://github.com/cli/cli/releases/download/v2.62.0/gh_2.62.0_macOS_amd64.zip -o /tmp/gh_amd64.zip)",
       "Bash(unzip -o /tmp/gh_amd64.zip -d /tmp/gh_amd64)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git push *)",
+      "Bash(npx vercel *)",
+      "Bash(git commit *)"
     ]
   }
 }
